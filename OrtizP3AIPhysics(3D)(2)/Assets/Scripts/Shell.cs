@@ -5,6 +5,14 @@ using UnityEngine;
 public class Shell : MonoBehaviour
 {
     public GameObject explosion;
+    float speed = 0f;
+    float mass = 10;
+    float force = 1;
+    float friction = 1;
+    float acceleration;
+    float gravity = -9.8f;
+    float gAccel;
+    float yspeed = 0f;
 
     void OnCollisionEnter(Collision col)
     {
@@ -19,12 +27,17 @@ public class Shell : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-
+        acceleration = force / mass;
+        speed += acceleration * 1;
+        gAccel = gravity / mass;
     }
 
     // Update is called once per frame
     void LateUpdate()
     {
 
+        speed *= (1 - Time.deltaTime * friction);
+        yspeed += gAccel * Time.deltaTime;
+        this.transform.Translate(0, yspeed, speed);
     }
 }
